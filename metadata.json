@@ -1,0 +1,8 @@
+{
+  "name": "CUTE - Cuti Elektronik BDK Denpasar",
+  "description": "Layanan cuti elektronik yang cepat, transparan, dan ramah lingkungan untuk pegawai Balai Diklat Keagamaan (BDK) Denpasar sesuai regulasi BKN.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
