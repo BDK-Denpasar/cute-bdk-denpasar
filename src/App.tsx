@@ -20,8 +20,22 @@ const STORAGE_KEYS = {
   empId: 'cute_bdk_denpasar_emp_id_v2',
 };
 
+const VALID_SECTIONS: ActiveSection[] = [
+  'beranda',
+  'alur',
+  'lacak',
+  'karbon',
+  'cuti-bersama',
+  'pegawai',
+  'ketentuan',
+];
+
 export default function App() {
-  const [activeSection, setActiveSection] = useState<ActiveSection>('beranda');
+  const [activeSection, setActiveSection] = useState<ActiveSection>(() => {
+    const page = new URLSearchParams(window.location.search).get('page') as ActiveSection | null;
+    if (page && VALID_SECTIONS.includes(page)) return page;
+    return 'beranda';
+  });
   const [trackInitialQuery, setTrackInitialQuery] = useState('');
 
   const [employees, setEmployees] = useState<Employee[]>(() => {
@@ -51,12 +65,17 @@ export default function App() {
   });
 
   const [currentRole, setCurrentRole] = useState<UserRole | null>(() => {
+    const demo = new URLSearchParams(window.location.search).get('demo');
+    if (demo === 'admin' || demo === 'pimpinan' || demo === 'pegawai') return demo;
     const saved = localStorage.getItem(STORAGE_KEYS.role);
     if (saved === 'admin' || saved === 'pimpinan' || saved === 'pegawai') return saved;
     return null;
   });
 
   const [currentEmployeeId, setCurrentEmployeeId] = useState<string>(() => {
+    const demo = new URLSearchParams(window.location.search).get('demo');
+    if (demo === 'pimpinan') return SEED_EMPLOYEES[0].id;
+    if (demo === 'pegawai') return SEED_EMPLOYEES[3].id;
     return localStorage.getItem(STORAGE_KEYS.empId) || SEED_EMPLOYEES[3].id;
   });
 
