@@ -33,6 +33,67 @@ interface LeaveApplicationFormProps {
   onNavigateToTrack: (docNumber: string) => void;
 }
 
+const LEAVE_CARD_THEMES: Record<
+  LeaveType,
+  {
+    selected: string;
+    hover: string;
+    titleSelected: string;
+    checkColor: string;
+    dotColor: string;
+  }
+> = {
+  'Cuti Tahunan': {
+    selected: 'bg-blue-50/90 border-blue-600 ring-2 ring-blue-500/20 shadow-xs',
+    hover: 'bg-white border-slate-200 hover:border-blue-400 hover:bg-blue-50/30',
+    titleSelected: 'text-blue-900',
+    checkColor: 'text-blue-600',
+    dotColor: 'bg-blue-600',
+  },
+  'Cuti Besar': {
+    selected: 'bg-violet-50/90 border-violet-600 ring-2 ring-violet-500/20 shadow-xs',
+    hover: 'bg-white border-slate-200 hover:border-violet-400 hover:bg-violet-50/30',
+    titleSelected: 'text-violet-900',
+    checkColor: 'text-violet-600',
+    dotColor: 'bg-violet-600',
+  },
+  'Cuti Sakit': {
+    selected: 'bg-rose-50/90 border-rose-600 ring-2 ring-rose-500/20 shadow-xs',
+    hover: 'bg-white border-slate-200 hover:border-rose-400 hover:bg-rose-50/30',
+    titleSelected: 'text-rose-900',
+    checkColor: 'text-rose-600',
+    dotColor: 'bg-rose-600',
+  },
+  'Cuti Melahirkan': {
+    selected: 'bg-pink-50/90 border-pink-600 ring-2 ring-pink-500/20 shadow-xs',
+    hover: 'bg-white border-slate-200 hover:border-pink-400 hover:bg-pink-50/30',
+    titleSelected: 'text-pink-900',
+    checkColor: 'text-pink-600',
+    dotColor: 'bg-pink-600',
+  },
+  'Cuti Alasan Penting': {
+    selected: 'bg-amber-50/90 border-amber-600 ring-2 ring-amber-500/20 shadow-xs',
+    hover: 'bg-white border-slate-200 hover:border-amber-400 hover:bg-amber-50/30',
+    titleSelected: 'text-amber-900',
+    checkColor: 'text-amber-600',
+    dotColor: 'bg-amber-500',
+  },
+  'Cuti Bersama': {
+    selected: 'bg-teal-50/90 border-teal-600 ring-2 ring-teal-500/20 shadow-xs',
+    hover: 'bg-white border-slate-200 hover:border-teal-400 hover:bg-teal-50/30',
+    titleSelected: 'text-teal-900',
+    checkColor: 'text-teal-600',
+    dotColor: 'bg-teal-600',
+  },
+  'Cuti di Luar Tanggungan Negara': {
+    selected: 'bg-indigo-50/90 border-indigo-600 ring-2 ring-indigo-500/20 shadow-xs',
+    hover: 'bg-white border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/30',
+    titleSelected: 'text-indigo-900',
+    checkColor: 'text-indigo-600',
+    dotColor: 'bg-indigo-600',
+  },
+};
+
 export function LeaveApplicationForm({
   employees,
   currentRole,
@@ -236,22 +297,22 @@ export function LeaveApplicationForm({
   return (
     <section
       id="form-pengajuan-cuti"
-      className="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden"
+      className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden"
     >
-      <div className="px-6 py-5 border-b border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="px-6 py-5 border-b border-blue-900/10 bg-gradient-to-r from-[#0B2D6B] via-[#1363DF] to-[#0D9488] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">
+          <h2 className="text-xl font-bold text-white">
             Formulir Pengajuan Cuti Elektronik (Sesuai Aturan BKN)
           </h2>
-          <p className="text-sm text-slate-600 mt-1">
+          <p className="text-sm text-cyan-100 mt-1">
             Hak cuti dan lampiran wajib menyesuaikan secara otomatis berdasarkan status pegawai dan masa kerja.
           </p>
         </div>
-        <div className="text-xs text-slate-600 font-medium tabular-nums shrink-0">
-          Masa Kerja: <span className="font-bold text-slate-900">{tenureInfo.label}</span>
+        <div className="text-xs text-blue-100 font-medium tabular-nums shrink-0 bg-white/15 border border-white/25 rounded-lg px-3.5 py-2">
+          Masa Kerja: <span className="font-bold text-white">{tenureInfo.label}</span>
           {' · '}
           Sisa Cuti Tahunan:{' '}
-          <span className="font-bold text-blue-700">
+          <span className="font-bold text-amber-300">
             {cutiBesarTahunIni
               ? 'Terkunci (Cuti Besar)'
               : tenureInfo.years < 1 || statusPegawai === 'CPNS'
@@ -280,7 +341,7 @@ export function LeaveApplicationForm({
           <button
             type="button"
             onClick={() => onNavigateToTrack(submittedDoc.nomorDokumen)}
-            className="px-4 py-2 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            className="btn-timbul px-4 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 border border-emerald-500 border-b-[3px] border-b-emerald-900 rounded-lg whitespace-nowrap shrink-0"
           >
             Lacak Dokumen Ini
           </button>
@@ -290,7 +351,7 @@ export function LeaveApplicationForm({
       <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-8">
         {/* Quick lookup bar (unless locked to Pegawai login) */}
         {currentRole !== 'pegawai' && (
-          <div className="p-4 rounded-xl bg-blue-50/60 border border-blue-100 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="p-4 rounded-xl bg-gradient-to-r from-blue-50 via-cyan-50/70 to-teal-50 border border-blue-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
               <label
                 htmlFor="quick-emp-select"
@@ -298,7 +359,7 @@ export function LeaveApplicationForm({
               >
                 Pilih Pegawai Terdaftar (Isi Otomatis Data BDK Denpasar)
               </label>
-              <p className="text-xs text-blue-800 mt-0.5">
+              <p className="text-xs text-teal-900 mt-0.5">
                 Pilih dari 80+ pegawai untuk menguji aturan PNS, PPPK, CPNS, atau masa kerja &lt;1 thn / &ge;5 thn.
               </p>
             </div>
@@ -306,7 +367,7 @@ export function LeaveApplicationForm({
               id="quick-emp-select"
               value={selectedEmpId}
               onChange={(e) => handleSelectEmployeeDropdown(e.target.value)}
-              className="md:w-96 px-3.5 py-2.5 text-sm bg-white border border-blue-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="md:w-96 px-3.5 py-2.5 text-sm bg-white border border-blue-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
             >
               {employees.map((emp) => (
                 <option key={emp.id} value={emp.id}>
@@ -319,8 +380,11 @@ export function LeaveApplicationForm({
 
         {/* 1. Identitas Pegawai */}
         <div className="space-y-4">
-          <h3 className="text-sm font-bold text-slate-900 border-b border-slate-200 pb-2">
-            1. Identitas & Data Kepegawaian
+          <h3 className="text-sm font-bold text-slate-900 border-b border-slate-200 pb-2 flex items-center gap-2">
+            <span className="w-6 h-6 rounded-md bg-blue-600 text-white text-xs font-bold inline-flex items-center justify-center">
+              1
+            </span>
+            Identitas & Data Kepegawaian
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div>
@@ -440,8 +504,11 @@ export function LeaveApplicationForm({
         {/* 2. Jenis Cuti sesuai Status BKN */}
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-2">
-            <h3 className="text-sm font-bold text-slate-900">
-              2. Pilihan Jenis Cuti (
+            <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <span className="w-6 h-6 rounded-md bg-violet-600 text-white text-xs font-bold inline-flex items-center justify-center">
+                2
+              </span>
+              Pilihan Jenis Cuti (
               {statusPegawai === 'PPPK'
                 ? '4 Jenis Cuti PPPK · Peraturan BKN No. 7/2022'
                 : '7 Jenis Cuti PNS · Peraturan BKN No. 24/2017 jo. 7/2021'}
@@ -454,6 +521,7 @@ export function LeaveApplicationForm({
               .filter((opt) => opt.visible)
               .map((opt) => {
                 const isSelected = jenisCuti === opt.type && opt.allowed;
+                const theme = LEAVE_CARD_THEMES[opt.type];
                 return (
                   <button
                     key={opt.type}
@@ -464,19 +532,32 @@ export function LeaveApplicationForm({
                       setUploadedFile(null);
                       setFormError(null);
                     }}
-                    className={`text-left p-4 rounded-xl border transition-colors flex flex-col justify-between gap-2 ${
+                    className={`btn-timbul text-left p-4 rounded-xl border border-b-[3px] flex flex-col justify-between gap-2 ${
                       !opt.allowed
-                        ? 'bg-slate-50 border-slate-200 opacity-75 cursor-not-allowed'
+                        ? 'bg-slate-50 border-slate-200 opacity-75 cursor-not-allowed shadow-none'
                         : isSelected
-                        ? 'bg-blue-50/70 border-blue-700 ring-1 ring-blue-700'
-                        : 'bg-white border-slate-200 hover:border-blue-300'
+                        ? theme.selected
+                        : theme.hover
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <span className="text-sm font-bold text-slate-900">{opt.type}</span>
-                      {!opt.allowed && (
+                      <span
+                        className={`text-sm font-bold inline-flex items-center gap-2 ${
+                          isSelected ? theme.titleSelected : 'text-slate-900'
+                        }`}
+                      >
+                        <span
+                          className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+                            opt.allowed ? theme.dotColor : 'bg-slate-300'
+                          }`}
+                        />
+                        {opt.type}
+                      </span>
+                      {!opt.allowed ? (
                         <Lock className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
-                      )}
+                      ) : isSelected ? (
+                        <CheckCircle2 className={`w-4 h-4 ${theme.checkColor} shrink-0 mt-0.5`} />
+                      ) : null}
                     </div>
                     <p className="text-xs text-slate-600 leading-relaxed">{opt.ruleSummary}</p>
                     {!opt.allowed && opt.lockReason && (
@@ -491,8 +572,8 @@ export function LeaveApplicationForm({
 
           {/* Conditional Sub-options */}
           {jenisCuti === 'Cuti Alasan Penting' && (
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-              <label className="block text-xs font-bold text-slate-800">
+            <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2.5">
+              <label className="block text-xs font-bold text-amber-950">
                 Sub-Pilihan Alasan Cuti Alasan Penting (CAP) *
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -506,8 +587,8 @@ export function LeaveApplicationForm({
                     }}
                     className={`px-3.5 py-2.5 text-xs font-medium rounded-lg border text-left transition-colors ${
                       capReason === reason
-                        ? 'bg-blue-700 text-white border-blue-700'
-                        : 'bg-white text-slate-700 border-slate-300 hover:border-blue-400'
+                        ? 'bg-amber-600 text-white border-amber-600'
+                        : 'bg-white text-slate-700 border-amber-200 hover:border-amber-400'
                     }`}
                   >
                     {reason}
@@ -565,8 +646,11 @@ export function LeaveApplicationForm({
 
         {/* 3. Jadwal & Alasan */}
         <div className="space-y-4">
-          <h3 className="text-sm font-bold text-slate-900 border-b border-slate-200 pb-2">
-            3. Tanggal Pelaksanaan, Alasan & Lampiran Wajib
+          <h3 className="text-sm font-bold text-slate-900 border-b border-slate-200 pb-2 flex items-center gap-2">
+            <span className="w-6 h-6 rounded-md bg-teal-600 text-white text-xs font-bold inline-flex items-center justify-center">
+              3
+            </span>
+            Tanggal Pelaksanaan, Alasan & Lampiran Wajib
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -601,14 +685,19 @@ export function LeaveApplicationForm({
               <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                 Lama Cuti Otomatis
               </label>
-              <div className="px-3.5 py-2.5 bg-blue-50 border border-blue-200 rounded-lg flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 text-sm font-bold text-blue-900 tabular-nums">
-                  <CalendarDays className="w-4 h-4 text-blue-700" />
+              <div className="px-3.5 py-2.5 bg-blue-50 border border-blue-200 rounded-lg flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 text-sm font-bold text-[#0A2E5C] tabular-nums">
+                  <CalendarDays className="w-4 h-4 text-[#0F4C81]" />
                   {lamaCutiOtomatis}{' '}
                   {jenisCuti === 'Cuti Tahunan' || jenisCuti === 'Cuti Alasan Penting'
                     ? 'Hari Kerja'
                     : 'Hari Kalender'}
                 </span>
+                {jenisCuti === 'Cuti Tahunan' && lamaCutiOtomatis > 0 && (
+                  <span className="text-[11px] font-semibold text-blue-800 tabular-nums">
+                    Sisa: {Math.max(0, sisaCutiTahunan - lamaCutiOtomatis)} hr
+                  </span>
+                )}
               </div>
             </div>
           </div>
@@ -648,7 +737,7 @@ export function LeaveApplicationForm({
                 </p>
                 <p className="text-xs text-slate-600 mt-0.5">{attachmentSpec.description}</p>
               </div>
-              <label className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-blue-700 bg-white border border-blue-300 hover:bg-blue-50 rounded-lg cursor-pointer transition-colors whitespace-nowrap shrink-0">
+              <label className="btn-timbul inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-blue-800 bg-white border border-blue-300 border-b-[3px] border-b-blue-400 hover:bg-blue-50 rounded-lg cursor-pointer whitespace-nowrap shrink-0">
                 <FileUp className="w-4 h-4" />
                 {uploadedFile ? 'Ganti Berkas' : 'Pilih Berkas (PDF/JPG/PNG)'}
                 <input
@@ -687,7 +776,7 @@ export function LeaveApplicationForm({
           </p>
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-2 px-7 py-3 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg shadow-xs transition-colors whitespace-nowrap shrink-0"
+            className="btn-timbul inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-bold text-white bg-gradient-to-b from-blue-600 via-indigo-600 to-teal-600 hover:from-blue-500 hover:to-teal-500 border border-blue-500 border-b-4 border-b-indigo-950 rounded-xl whitespace-nowrap shrink-0"
           >
             <Send className="w-4 h-4" />
             Ajukan Cuti

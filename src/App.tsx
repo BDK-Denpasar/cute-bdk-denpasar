@@ -269,6 +269,11 @@ export default function App() {
             onSubmitLeave={handleSubmitLeave}
             onOpenSurat={(doc) => setActiveSuratDoc(doc)}
             onNavigateToTrack={handleNavigateToTrack}
+            onNavigate={(sec) => {
+              setTrackInitialQuery('');
+              setActiveSection(sec);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
           />
         )}
 

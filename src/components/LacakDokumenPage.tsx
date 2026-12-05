@@ -10,6 +10,8 @@ import {
 import { formatTanggalIndonesia } from '../data/bknRules';
 import { Employee, LeaveRequest, UserRole } from '../types/cute';
 
+const HEADER_BG_IMAGE = `${import.meta.env.BASE_URL}assets/aistudio/IMG_20261204_075622_8b0d504f.jpg`;
+
 interface LacakDokumenPageProps {
   leaveRequests: LeaveRequest[];
   initialSearch?: string;
@@ -28,6 +30,14 @@ const STEP_LABELS = [
   '3. Cek Kepegawaian',
   '4. Persetujuan Pejabat',
   '5. Surat Terbit + QR',
+];
+
+const STEP_DONE_CLASSES = [
+  'bg-blue-50 border-blue-300 text-blue-900 font-semibold',
+  'bg-amber-50 border-amber-300 text-amber-900 font-semibold',
+  'bg-indigo-50 border-indigo-300 text-indigo-900 font-semibold',
+  'bg-violet-50 border-violet-300 text-violet-900 font-semibold',
+  'bg-emerald-50 border-emerald-300 text-emerald-900 font-semibold',
 ];
 
 export function LacakDokumenPage({
@@ -50,12 +60,25 @@ export function LacakDokumenPage({
   const isPimpinan = currentRole === 'pimpinan';
   const isPegawai = currentRole === 'pegawai';
 
+  const summaryCounts = useMemo(() => {
+    const atasan = leaveRequests.filter(
+      (r) => r.statusDokumen === 'Menunggu Verifikasi Atasan'
+    ).length;
+    const kepegawaian = leaveRequests.filter(
+      (r) => r.statusDokumen === 'Menunggu Cek Kepegawaian'
+    ).length;
+    const pejabat = leaveRequests.filter(
+      (r) => r.statusDokumen === 'Menunggu Persetujuan Pejabat'
+    ).length;
+    const terbit = leaveRequests.filter((r) => r.statusDokumen === 'Terbit').length;
+    return { atasan, kepegawaian, pejabat, terbit };
+  }, [leaveRequests]);
+
   const filteredRequests = useMemo(() => {
     const q = searchTerm.trim().toLowerCase();
 
     return leaveRequests
       .filter((r) => {
-        // Pegawai only sees own documents unless searching by exact document number
         if (isPegawai && currentEmployee && !q) {
           if (r.employeeId !== currentEmployee.id && r.nip !== currentEmployee.nip) {
             return false;
@@ -83,27 +106,86 @@ export function LacakDokumenPage({
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900">
-            Lacak Dokumen & Persetujuan Cuti
-          </h1>
-          <p className="text-sm text-slate-600 mt-1">
-            Pantau status verifikasi 5 tahap secara real-time atau cetak Surat Cuti yang telah
-            terbit.
-          </p>
-        </div>
+      <div className="relative overflow-hidden bg-gradient-to-r from-[#1E1B4B] via-[#1D4ED8] to-[#0891B2] text-white rounded-2xl p-7 sm:p-8 shadow-sm">
+        <img
+          src={HEADER_BG_IMAGE}
+          alt="Gedung Balai Diklat Keagamaan Denpasar"
+          referrerPolicy="no-referrer"
+          className="absolute inset-0 w-full h-full object-cover object-[center_35%] scale-[1.08] opacity-40"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#1E1B4B]/85 via-[#1D4ED8]/75 to-[#0891B2]/75"
+          aria-hidden="true"
+        />
+        <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold tracking-wider text-amber-300 uppercase">
+              Pemantauan Berkas Elektronik
+            </p>
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+              Lacak Dokumen &amp; Persetujuan Cuti
+            </h1>
+            <p className="text-sm text-cyan-100 mt-1">
+              Pantau status verifikasi 5 tahap secara real-time atau cetak Surat Cuti yang telah
+              terbit.
+            </p>
+          </div>
 
-        {!isAdmin && !isPimpinan && (
-          <button
-            type="button"
-            onClick={onOpenAuth}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-blue-800 bg-blue-50 border border-blue-200 hover:bg-blue-100 rounded-lg whitespace-nowrap shrink-0"
-          >
-            <ShieldAlert className="w-4 h-4" />
-            Masuk sebagai Pimpinan / Admin untuk Menyetujui Cuti
-          </button>
-        )}
+          {!isAdmin && !isPimpinan && (
+            <button
+              type="button"
+              onClick={onOpenAuth}
+              className="btn-timbul inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-slate-950 bg-gradient-to-b from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 border border-amber-200 border-b-[3px] border-b-amber-600 rounded-xl whitespace-nowrap shrink-0"
+            >
+              <ShieldAlert className="w-4 h-4 text-slate-900" />
+              Masuk sebagai Pimpinan / Admin untuk Menyetujui Cuti
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* 4-column Pipeline Overview */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <button
+          type="button"
+          onClick={() => setStatusFilter('Proses')}
+          className="text-left bg-white border border-slate-200 border-t-4 border-t-amber-500 rounded-xl p-4 hover:border-amber-400 transition-colors shadow-xs"
+        >
+          <p className="text-xs font-semibold text-slate-500">Verifikasi Atasan</p>
+          <p className="mt-1 text-2xl font-extrabold text-amber-600 tabular-nums font-display">
+            {summaryCounts.atasan}
+          </p>
+        </button>
+        <button
+          type="button"
+          onClick={() => setStatusFilter('Proses')}
+          className="text-left bg-white border border-slate-200 border-t-4 border-t-blue-600 rounded-xl p-4 hover:border-blue-400 transition-colors shadow-xs"
+        >
+          <p className="text-xs font-semibold text-slate-500">Cek Kepegawaian</p>
+          <p className="mt-1 text-2xl font-extrabold text-blue-700 tabular-nums font-display">
+            {summaryCounts.kepegawaian}
+          </p>
+        </button>
+        <button
+          type="button"
+          onClick={() => setStatusFilter('Proses')}
+          className="text-left bg-white border border-slate-200 border-t-4 border-t-violet-600 rounded-xl p-4 hover:border-violet-400 transition-colors shadow-xs"
+        >
+          <p className="text-xs font-semibold text-slate-500">Persetujuan Pejabat</p>
+          <p className="mt-1 text-2xl font-extrabold text-violet-700 tabular-nums font-display">
+            {summaryCounts.pejabat}
+          </p>
+        </button>
+        <button
+          type="button"
+          onClick={() => setStatusFilter('Terbit')}
+          className="text-left bg-white border border-slate-200 border-t-4 border-t-emerald-600 rounded-xl p-4 hover:border-emerald-400 transition-colors shadow-xs"
+        >
+          <p className="text-xs font-semibold text-slate-500">Surat Resmi Terbit</p>
+          <p className="mt-1 text-2xl font-extrabold text-emerald-700 tabular-nums font-display">
+            {summaryCounts.terbit}
+          </p>
+        </button>
       </div>
 
       {/* Search & Filter */}
@@ -115,7 +197,7 @@ export function LacakDokumenPage({
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Cari Nomor Dokumen (contoh: ECT-2026-0148), Nama Pegawai, atau NIP..."
-            className="w-full pl-10 pr-4 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="w-full pl-10 pr-4 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F4C81]"
           />
         </div>
 
@@ -127,7 +209,7 @@ export function LacakDokumenPage({
               onClick={() => setStatusFilter(tab)}
               className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
                 statusFilter === tab
-                  ? 'bg-white text-blue-800 shadow-xs'
+                  ? 'bg-white text-[#0F4C81] shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -151,12 +233,12 @@ export function LacakDokumenPage({
             return (
               <div
                 key={doc.id}
-                className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-4 shadow-xs"
+                className="bg-white border border-slate-200 hover:border-blue-200 rounded-xl p-5 sm:p-6 space-y-4 shadow-xs transition-colors"
               >
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                      <span className="font-mono font-bold text-blue-800">{doc.nomorDokumen}</span>
+                      <span className="font-mono font-bold text-[#0F4C81]">{doc.nomorDokumen}</span>
                       <span aria-hidden="true">·</span>
                       <span className="font-semibold text-slate-700">{doc.jenisCuti}</span>
                       {doc.capReason && (
@@ -214,10 +296,10 @@ export function LacakDokumenPage({
                       <button
                         type="button"
                         onClick={() => onOpenSurat(doc)}
-                        className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap"
+                        className="btn-timbul inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-white bg-gradient-to-b from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 border border-blue-500 border-b-[3px] border-b-blue-950 rounded-lg whitespace-nowrap"
                       >
                         <FileText className="w-4 h-4" />
-                        Lihat Surat & QR Code
+                        Lihat Surat &amp; QR Code
                       </button>
                     )}
 
@@ -227,7 +309,7 @@ export function LacakDokumenPage({
                           <button
                             type="button"
                             onClick={() => onAdvanceStep(doc.id)}
-                            className="px-3.5 py-2 text-xs font-semibold text-blue-800 bg-blue-50 border border-blue-200 hover:bg-blue-100 rounded-lg whitespace-nowrap"
+                            className="btn-timbul px-3.5 py-2 text-xs font-bold text-blue-800 bg-blue-50 border border-blue-300 border-b-[3px] border-b-blue-400 hover:bg-blue-100 rounded-lg whitespace-nowrap"
                           >
                             Verifikasi Lanjut
                           </button>
@@ -236,16 +318,16 @@ export function LacakDokumenPage({
                           <button
                             type="button"
                             onClick={() => onApproveAndPublish(doc.id)}
-                            className="px-4 py-2 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg whitespace-nowrap"
+                            className="btn-timbul px-4 py-2 text-xs font-bold text-white bg-gradient-to-b from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 border border-emerald-400 border-b-[3px] border-b-emerald-800 rounded-lg whitespace-nowrap"
                           >
-                            Setujui & Terbitkan Surat
+                            Setujui &amp; Terbitkan Surat
                           </button>
                         )}
                         {(isPimpinan || isAdmin) && (
                           <button
                             type="button"
                             onClick={() => onRejectRequest(doc.id)}
-                            className="px-3.5 py-2 text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100 rounded-lg whitespace-nowrap"
+                            className="btn-timbul px-3.5 py-2 text-xs font-bold text-rose-700 bg-rose-50 border border-rose-300 border-b-[3px] border-b-rose-400 hover:bg-rose-100 rounded-lg whitespace-nowrap"
                           >
                             Tolak
                           </button>
@@ -265,9 +347,9 @@ export function LacakDokumenPage({
                         key={label}
                         className={`px-3 py-2 rounded-lg text-xs font-medium border ${
                           isRejected && stepNum === doc.currentStep
-                            ? 'bg-rose-50 border-rose-200 text-rose-800 font-semibold'
+                            ? 'bg-rose-50 border-rose-300 text-rose-800 font-semibold'
                             : done
-                            ? 'bg-blue-50 border-blue-200 text-blue-900 font-semibold'
+                            ? STEP_DONE_CLASSES[idx]
                             : 'bg-slate-50 border-slate-200 text-slate-400'
                         }`}
                       >

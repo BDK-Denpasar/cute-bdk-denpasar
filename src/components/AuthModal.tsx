@@ -185,7 +185,7 @@ export function AuthModal({
 
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors"
+              className="btn-timbul w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold text-white bg-gradient-to-b from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 border border-blue-500 border-b-4 border-b-blue-950 rounded-xl"
             >
               <KeyRound className="w-4 h-4" />
               Masuk ke Sistem
@@ -271,7 +271,7 @@ export function AuthModal({
                   <button
                     type="button"
                     onClick={() => handleQuickDemo('pegawai')}
-                    className="px-3.5 py-1.5 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg whitespace-nowrap shrink-0"
+                    className="btn-timbul px-3.5 py-2 text-xs font-bold text-white bg-gradient-to-b from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 border border-blue-500 border-b-[3px] border-b-blue-950 rounded-lg whitespace-nowrap shrink-0"
                   >
                     Masuk Pegawai
                   </button>

@@ -20,6 +20,8 @@ import {
 } from '../data/bknRules';
 import { Employee, EmployeeStatus, UserRole } from '../types/cute';
 
+const HEADER_BG_IMAGE = `${import.meta.env.BASE_URL}assets/aistudio/IMG_20261204_075622_8b0d504f.jpg`;
+
 interface DataPegawaiPageProps {
   employees: Employee[];
   currentRole: UserRole | null;
@@ -32,6 +34,15 @@ interface DataPegawaiPageProps {
 }
 
 const PAGE_SIZE = 20;
+
+const AVATAR_COLORS = [
+  'bg-blue-600 text-white',
+  'bg-teal-600 text-white',
+  'bg-violet-600 text-white',
+  'bg-amber-600 text-white',
+  'bg-rose-600 text-white',
+  'bg-indigo-600 text-white',
+];
 
 export function DataPegawaiPage({
   employees,
@@ -76,9 +87,20 @@ export function DataPegawaiPage({
 
   // Confirm delete state (no window.confirm)
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
+  const [selectedDetailEmp, setSelectedDetailEmp] = useState<Employee | null>(null);
 
   const isAdmin = currentRole === 'admin';
   const isPegawai = currentRole === 'pegawai';
+
+  const workforceStats = useMemo(() => {
+    return {
+      total: employees.length,
+      pns: employees.filter((e) => e.status === 'PNS').length,
+      pppk: employees.filter((e) => e.status === 'PPPK').length,
+      cpns: employees.filter((e) => e.status === 'CPNS').length,
+      cutiBesar: employees.filter((e) => e.cutiBesarTahunIni).length,
+    };
+  }, [employees]);
 
   // Pegawai role only sees their own record per prompt requirement
   const visibleEmployees = useMemo(() => {
@@ -421,81 +443,132 @@ export function DataPegawaiPage({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
       {/* Top Heading & Role Bar */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900">
-            Data Pegawai BDK Denpasar
-          </h1>
-          <p className="text-sm text-slate-600 mt-1">
-            {isPegawai
-              ? 'Mode Pegawai: Menampilkan data profil kepegawaian dan hak cuti pribadi Anda.'
-              : `Total ${employees.length} pegawai terdaftar · Hak cuti dihitung otomatis sesuai masa kerja & status BKN.`}
-          </p>
-        </div>
+      <div className="relative overflow-hidden bg-gradient-to-r from-[#0B2D6B] via-[#0284C7] to-[#0D9488] text-white rounded-2xl p-6 sm:p-8 shadow-sm">
+        <img
+          src={HEADER_BG_IMAGE}
+          alt="Gedung Balai Diklat Keagamaan Denpasar"
+          referrerPolicy="no-referrer"
+          className="absolute inset-0 w-full h-full object-cover object-[center_35%] scale-[1.08] opacity-40"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#0B2D6B]/85 via-[#0284C7]/75 to-[#0D9488]/75"
+          aria-hidden="true"
+        />
+        <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold tracking-wider text-amber-300 uppercase">
+              Direktori Kepegawaian BDK Denpasar
+            </p>
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+              Data Pegawai BDK Denpasar
+            </h1>
+            <p className="text-sm text-cyan-100 mt-1">
+              {isPegawai
+                ? 'Mode Pegawai: Menampilkan data profil kepegawaian dan hak cuti pribadi Anda.'
+                : `Total ${employees.length} pegawai terdaftar · Hak cuti dihitung otomatis sesuai masa kerja & status BKN.`}
+            </p>
+          </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          {!isPegawai && (
-            <>
-              <button
-                type="button"
-                onClick={handleDownloadTemplate}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap"
-              >
-                <Download className="w-4 h-4" />
-                Template Excel
-              </button>
-              <button
-                type="button"
-                onClick={handleExportCurrentEmployees}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap"
-              >
-                <FileSpreadsheet className="w-4 h-4" />
-                Ekspor Data (.xlsx)
-              </button>
-            </>
-          )}
+          <div className="flex flex-wrap items-center gap-2.5">
+            {!isPegawai && (
+              <>
+                <button
+                  type="button"
+                  onClick={handleDownloadTemplate}
+                  className="btn-timbul inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-bold text-[#0A2E5C] bg-white hover:bg-blue-50 border border-blue-200 border-b-[3px] border-b-blue-400 rounded-xl whitespace-nowrap"
+                >
+                  <Download className="w-4 h-4 text-blue-700" />
+                  Template Excel
+                </button>
+                <button
+                  type="button"
+                  onClick={handleExportCurrentEmployees}
+                  className="btn-timbul inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-bold text-white bg-cyan-700/80 hover:bg-cyan-600 border border-cyan-300/40 border-b-[3px] border-b-cyan-950 rounded-xl whitespace-nowrap"
+                >
+                  <FileSpreadsheet className="w-4 h-4" />
+                  Ekspor Data (.xlsx)
+                </button>
+              </>
+            )}
 
-          {isAdmin ? (
-            <>
+            {isAdmin ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setImportError(null);
+                    setImportSuccessMsg(null);
+                    setParsedImportRows([]);
+                    setPasteText('');
+                    setImportModalOpen(true);
+                  }}
+                  className="btn-timbul inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-slate-950 bg-gradient-to-b from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 border border-amber-200 border-b-[3px] border-b-amber-600 rounded-xl whitespace-nowrap"
+                >
+                  <Upload className="w-4 h-4" />
+                  Import Excel / Tempel Data
+                </button>
+                <button
+                  type="button"
+                  onClick={openAddModal}
+                  className="btn-timbul inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-gradient-to-b from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 border border-emerald-400 border-b-[3px] border-b-emerald-800 rounded-xl whitespace-nowrap"
+                >
+                  <Plus className="w-4 h-4" />
+                  Tambah Pegawai Baru
+                </button>
+              </>
+            ) : (
               <button
                 type="button"
-                onClick={() => {
-                  setImportError(null);
-                  setImportSuccessMsg(null);
-                  setParsedImportRows([]);
-                  setPasteText('');
-                  setImportModalOpen(true);
-                }}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-blue-800 bg-blue-50 border border-blue-200 hover:bg-blue-100 rounded-lg transition-colors whitespace-nowrap"
+                onClick={onOpenAuth}
+                className="btn-timbul inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-slate-950 bg-gradient-to-b from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 border border-amber-200 border-b-[3px] border-b-amber-600 rounded-xl whitespace-nowrap"
               >
-                <Upload className="w-4 h-4" />
-                Import Excel / Tempel Data
+                <Lock className="w-3.5 h-3.5" />
+                {currentRole === 'pimpinan'
+                  ? 'Masuk Admin untuk Import / Tambah Pegawai'
+                  : currentRole === 'pegawai'
+                  ? 'Mode Pegawai (Data Pribadi) · Ganti Peran'
+                  : 'Masuk Admin untuk Import Excel / Tambah Pegawai'}
               </button>
-              <button
-                type="button"
-                onClick={openAddModal}
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg shadow-xs transition-colors whitespace-nowrap"
-              >
-                <Plus className="w-4 h-4" />
-                Tambah Pegawai Baru
-              </button>
-            </>
-          ) : (
-            <button
-              type="button"
-              onClick={onOpenAuth}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap"
-            >
-              <Lock className="w-3.5 h-3.5" />
-              {currentRole === 'pimpinan'
-                ? 'Masuk Admin untuk Import / Tambah Pegawai'
-                : currentRole === 'pegawai'
-                ? 'Mode Pegawai (Data Pribadi) · Ganti Peran'
-                : 'Masuk Admin untuk Import Excel / Tambah Pegawai'}
-            </button>
-          )}
+            )}
+          </div>
         </div>
       </div>
+
+      {/* Workforce Composition Strip */}
+      {!isPegawai && (
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+          <div className="bg-white border border-slate-200 border-t-4 border-t-blue-600 rounded-xl p-4 shadow-xs">
+            <p className="text-xs font-semibold text-slate-500">Total Pegawai</p>
+            <p className="mt-1 text-2xl font-extrabold text-blue-900 tabular-nums font-display">
+              {workforceStats.total}
+            </p>
+          </div>
+          <div className="bg-white border border-slate-200 border-t-4 border-t-indigo-600 rounded-xl p-4 shadow-xs">
+            <p className="text-xs font-semibold text-slate-500">PNS</p>
+            <p className="mt-1 text-2xl font-extrabold text-indigo-700 tabular-nums font-display">
+              {workforceStats.pns}
+            </p>
+          </div>
+          <div className="bg-white border border-slate-200 border-t-4 border-t-teal-600 rounded-xl p-4 shadow-xs">
+            <p className="text-xs font-semibold text-slate-500">PPPK</p>
+            <p className="mt-1 text-2xl font-extrabold text-teal-700 tabular-nums font-display">
+              {workforceStats.pppk}
+            </p>
+          </div>
+          <div className="bg-white border border-slate-200 border-t-4 border-t-amber-500 rounded-xl p-4 shadow-xs">
+            <p className="text-xs font-semibold text-slate-500">CPNS (&lt; 1 Thn)</p>
+            <p className="mt-1 text-2xl font-extrabold text-amber-600 tabular-nums font-display">
+              {workforceStats.cpns}
+            </p>
+          </div>
+          <div className="bg-white border border-slate-200 border-t-4 border-t-violet-600 rounded-xl p-4 shadow-xs col-span-2 sm:col-span-1">
+            <p className="text-xs font-semibold text-slate-500">Cuti Besar Aktif</p>
+            <p className="mt-1 text-2xl font-extrabold text-violet-700 tabular-nums font-display">
+              {workforceStats.cutiBesar}
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Search & Filters (shown for Admin, Pimpinan, and Directory view) */}
       {!isPegawai && (
@@ -570,7 +643,7 @@ export function DataPegawaiPage({
                   </td>
                 </tr>
               ) : (
-                pagedEmployees.map((emp) => {
+                pagedEmployees.map((emp, rowIndex) => {
                   const tenure = calculateTenure(emp.tmt);
                   const isLockedLess1Yr = emp.status === 'CPNS' || tenure.years < 1;
                   const initials = emp.nama
@@ -579,6 +652,7 @@ export function DataPegawaiPage({
                     .slice(0, 2)
                     .map((w) => w[0]?.toUpperCase() || '')
                     .join('');
+                  const avatarColor = AVATAR_COLORS[rowIndex % AVATAR_COLORS.length];
 
                   return (
                     <tr key={emp.id} className="hover:bg-blue-50/30 transition-colors">
@@ -591,12 +665,20 @@ export function DataPegawaiPage({
                               className="w-9 h-9 rounded-full object-cover border border-slate-200 shrink-0"
                             />
                           ) : (
-                            <div className="w-9 h-9 rounded-full bg-blue-100 text-blue-800 text-xs font-bold flex items-center justify-center shrink-0">
+                            <div
+                              className={`w-9 h-9 rounded-full text-xs font-bold flex items-center justify-center shrink-0 shadow-xs ${avatarColor}`}
+                            >
                               {initials || 'PG'}
                             </div>
                           )}
                           <div>
-                            <div className="font-semibold text-slate-900">{emp.nama}</div>
+                            <button
+                              type="button"
+                              onClick={() => setSelectedDetailEmp(emp)}
+                              className="font-semibold text-[#0F4C81] hover:underline text-left"
+                            >
+                              {emp.nama}
+                            </button>
                             <div className="text-xs text-slate-500 mt-0.5">
                               {getPegawaiEligibilitySummary(emp)}
                             </div>
@@ -610,7 +692,15 @@ export function DataPegawaiPage({
                       <td className="py-3.5 px-4 text-slate-600 text-xs max-w-[200px]">
                         {emp.unitKerja}
                       </td>
-                      <td className="py-3.5 px-4 whitespace-nowrap text-xs font-semibold text-slate-800">
+                      <td
+                        className={`py-3.5 px-4 whitespace-nowrap text-xs font-bold ${
+                          emp.status === 'PNS'
+                            ? 'text-indigo-700'
+                            : emp.status === 'PPPK'
+                            ? 'text-teal-700'
+                            : 'text-amber-700'
+                        }`}
+                      >
                         {emp.status}
                       </td>
                       <td className="py-3.5 px-4 font-mono text-xs tabular-nums text-slate-700 whitespace-nowrap">
@@ -625,11 +715,11 @@ export function DataPegawaiPage({
                             Belum Berhak
                           </span>
                         ) : emp.cutiBesarTahunIni ? (
-                          <span className="text-xs font-semibold text-slate-500">
+                          <span className="text-xs font-semibold text-violet-700">
                             Terkunci (Cuti Besar)
                           </span>
                         ) : (
-                          <span className="font-mono font-bold tabular-nums text-blue-800">
+                          <span className="font-mono font-bold tabular-nums text-emerald-700">
                             {emp.sisaCutiTahunan} hari
                           </span>
                         )}
@@ -1136,6 +1226,104 @@ export function DataPegawaiPage({
               >
                 {importMode === 'replace' ? 'Ganti dengan' : 'Impor'}{' '}
                 {parsedImportRows.length > 0 ? `(${parsedImportRows.length})` : ''} Pegawai
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Employee Detail Modal */}
+      {selectedDetailEmp && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="bg-white border border-slate-200 rounded-xl shadow-xl w-full max-w-lg overflow-hidden">
+            <div className="px-6 py-4 bg-gradient-to-r from-[#082447] to-[#0F4C81] text-white flex items-center justify-between">
+              <div>
+                <h2 className="text-base font-bold text-white">{selectedDetailEmp.nama}</h2>
+                <p className="text-xs text-sky-200 mt-0.5">{selectedDetailEmp.jabatan}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedDetailEmp(null)}
+                className="p-1.5 text-blue-100 hover:text-white rounded-lg"
+                aria-label="Tutup profil pegawai"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="p-6 space-y-3 text-sm">
+              <div className="grid grid-cols-2 gap-3 text-xs">
+                <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                  <span className="text-slate-500 block">NIP</span>
+                  <span className="font-mono font-semibold text-slate-900">
+                    {selectedDetailEmp.nip}
+                  </span>
+                </div>
+                <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                  <span className="text-slate-500 block">NIK</span>
+                  <span className="font-mono font-semibold text-slate-900">
+                    {selectedDetailEmp.nik}
+                  </span>
+                </div>
+                <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                  <span className="text-slate-500 block">Status &amp; TMT</span>
+                  <span className="font-semibold text-slate-900">
+                    {selectedDetailEmp.status} · {formatTanggalIndonesia(selectedDetailEmp.tmt)}
+                  </span>
+                </div>
+                <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                  <span className="text-slate-500 block">Sisa Cuti Tahunan</span>
+                  <span className="font-bold text-[#0F4C81]">
+                    {selectedDetailEmp.cutiBesarTahunIni
+                      ? 'Terkunci (Cuti Besar)'
+                      : calculateTenure(selectedDetailEmp.tmt).years < 1 ||
+                        selectedDetailEmp.status === 'CPNS'
+                      ? 'Belum Berhak (<1 Thn)'
+                      : `${selectedDetailEmp.sisaCutiTahunan} hari kerja`}
+                  </span>
+                </div>
+                <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 col-span-2">
+                  <span className="text-slate-500 block">Unit Kerja</span>
+                  <span className="font-semibold text-slate-900">
+                    {selectedDetailEmp.unitKerja}
+                  </span>
+                </div>
+                <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                  <span className="text-slate-500 block">No. HP / WA</span>
+                  <span className="font-mono text-slate-900">{selectedDetailEmp.noHp}</span>
+                </div>
+                <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                  <span className="text-slate-500 block">Email Dinas</span>
+                  <span className="text-slate-900 break-all">{selectedDetailEmp.email}</span>
+                </div>
+              </div>
+              <div className="p-3 rounded-lg bg-blue-50 border border-blue-200 text-xs text-blue-950">
+                <span className="font-bold block">Status Hak Cuti BKN:</span>
+                {getPegawaiEligibilitySummary(selectedDetailEmp)}
+              </div>
+            </div>
+            <div className="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+              {isAdmin && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const emp = selectedDetailEmp;
+                    setSelectedDetailEmp(null);
+                    openEditModal(emp);
+                  }}
+                  className="px-4 py-2 text-xs font-semibold text-white bg-[#0F4C81] hover:bg-[#0A3A63] rounded-lg"
+                >
+                  Edit Data
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setSelectedDetailEmp(null)}
+                className="px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-200 rounded-lg"
+              >
+                Tutup
               </button>
             </div>
           </div>

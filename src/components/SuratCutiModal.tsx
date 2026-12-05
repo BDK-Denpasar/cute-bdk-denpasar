@@ -1,4 +1,5 @@
-import { Printer, ShieldCheck, X } from 'lucide-react';
+import { useState } from 'react';
+import { Check, Copy, Printer, ShieldCheck, X } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import { formatTanggalIndonesia } from '../data/bknRules';
 import { LeaveRequest } from '../types/cute';
@@ -10,14 +11,22 @@ interface SuratCutiModalProps {
 }
 
 export function SuratCutiModal({ doc, onClose }: SuratCutiModalProps) {
+  const [copied, setCopied] = useState(false);
+
   if (!doc) return null;
 
-  const verificationUrl = `${window.location.origin}/?verify=${encodeURIComponent(
+  const verificationUrl = `${window.location.origin}${window.location.pathname}?verify=${encodeURIComponent(
     doc.nomorDokumen
   )}`;
 
   const handlePrint = () => {
     window.print();
+  };
+
+  const handleCopy = () => {
+    navigator.clipboard?.writeText(verificationUrl).catch(() => {});
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   return (
@@ -29,16 +38,33 @@ export function SuratCutiModal({ doc, onClose }: SuratCutiModalProps) {
     >
       <div className="bg-white border border-slate-200 rounded-xl shadow-2xl w-full max-w-3xl my-6 overflow-hidden print-only-letter">
         {/* Modal Controls */}
-        <div className="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-4 no-print">
+        <div className="px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 no-print">
           <div className="flex items-center gap-2 text-sm font-semibold text-slate-800">
-            <ShieldCheck className="w-4 h-4 text-blue-700" />
+            <ShieldCheck className="w-4 h-4 text-[#0F4C81]" />
             <span id="surat-cuti-title">Surat Pemberian Cuti Elektronik · {doc.nomorDokumen}</span>
           </div>
           <div className="flex items-center gap-2">
             <button
               type="button"
+              onClick={handleCopy}
+              className="btn-timbul inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-slate-800 bg-white border border-slate-300 border-b-[3px] border-b-slate-400 hover:bg-slate-50 rounded-lg"
+            >
+              {copied ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-emerald-600" />
+                  Tautan Tersalin
+                </>
+              ) : (
+                <>
+                  <Copy className="w-3.5 h-3.5" />
+                  Salin Link Verifikasi
+                </>
+              )}
+            </button>
+            <button
+              type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors"
+              className="btn-timbul inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-white bg-gradient-to-b from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 border border-blue-500 border-b-[3px] border-b-blue-950 rounded-lg"
             >
               <Printer className="w-4 h-4" />
               Cetak / Simpan PDF
@@ -165,12 +191,10 @@ export function SuratCutiModal({ doc, onClose }: SuratCutiModalProps) {
                 Denpasar, {formatTanggalIndonesia(doc.tanggalTerbit || doc.tanggalPengajuan)}
               </p>
               <p className="font-semibold">Kepala Balai Diklat Keagamaan Denpasar,</p>
-              <div className="py-3 text-xs font-mono text-blue-700">
+              <div className="py-3 text-xs font-mono text-[#0F4C81]">
                 [Ditandatangani Secara Elektronik]
               </div>
-              <p className="font-bold underline">
-                {doc.pejabatPenyetuju || 'Dr. H. Saprillah, M.Si'}
-              </p>
+              <p className="font-bold underline">{doc.pejabatPenyetuju || 'Dr. H. Saprillah, M.Si'}</p>
             </div>
           </div>
         </div>
