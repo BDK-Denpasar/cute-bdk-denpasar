@@ -19,6 +19,7 @@ export function CutiBersamaPage() {
         title="Cuti Bersama Tahun 2026 — SKB 3 Menteri"
         description="Ditetapkan Pemerintah melalui Surat Keputusan Bersama (SKB) 3 Menteri Nomor 1497 Tahun 2025, Nomor 2 Tahun 2025, dan Nomor 5 Tahun 2025 tentang Hari Libur Nasional dan Cuti Bersama Tahun 2026."
         gradientClass="bg-gradient-to-br from-[#881337] via-[#C2410C] to-[#D97706]"
+        scrimClass="bg-gradient-to-r from-[#6B0F2B]/82 via-[#B83B0A]/54 to-[#C26A06]/58"
         kickerClass="text-amber-200"
         stripeClass="bg-gradient-to-r from-amber-200 via-orange-300 to-rose-300"
       />

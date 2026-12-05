@@ -20,6 +20,7 @@ export function JejakKarbonPage({ issuedDocsCount }: JejakKarbonPageProps) {
         title="Jejak Karbon & Penghematan Kertas (Paperless)"
         description="Transformasi layanan cuti elektronik BDK Denpasar menghilangkan pencetakan formulir, lembar disposisi fisik, dan arsip map kertas secara menyeluruh."
         gradientClass="bg-gradient-to-br from-[#052E2B] via-[#047857] to-[#059669]"
+        scrimClass="bg-gradient-to-r from-[#042421]/84 via-[#047857]/56 to-[#059669]/60"
         kickerClass="text-lime-200"
         stripeClass="bg-gradient-to-r from-lime-300 via-emerald-300 to-teal-200"
       />

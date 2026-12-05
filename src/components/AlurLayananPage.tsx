@@ -67,6 +67,7 @@ export function AlurLayananPage({ onGoToApply, onGoToTrack }: AlurLayananPagePro
         title="Alur Layanan Cuti Elektronik (5 Langkah)"
         description="Seluruh proses pengajuan hingga penerbitan surat izin cuti di Balai Diklat Keagamaan Denpasar berjalan secara digital tanpa kertas (paperless) dan dapat dipantau secara real-time."
         gradientClass="bg-gradient-to-br from-[#0F2A6B] via-[#1D4ED8] to-[#0284C7]"
+        scrimClass="bg-gradient-to-r from-[#0B1E54]/84 via-[#1D4ED8]/54 to-[#0284C7]/62"
         kickerClass="text-sky-200"
         stripeClass="bg-gradient-to-r from-sky-300 via-blue-300 to-cyan-200"
       />

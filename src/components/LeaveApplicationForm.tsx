@@ -24,6 +24,7 @@ import {
   LeaveType,
   UserRole,
 } from '../types/cute';
+import { BDK_HEADER_BG_IMAGE } from './PageBanner';
 
 interface LeaveApplicationFormProps {
   employees: Employee[];
@@ -299,16 +300,33 @@ export function LeaveApplicationForm({
       id="form-pengajuan-cuti"
       className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden"
     >
-      <div className="px-6 py-5 border-b border-blue-900/10 bg-gradient-to-r from-[#0B2D6B] via-[#1363DF] to-[#0D9488] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 className="text-xl font-bold text-white">
+      <div className="relative overflow-hidden px-6 py-6 sm:px-7 sm:py-7 border-b border-blue-900/10 bg-gradient-to-r from-[#0B2D6B] via-[#1363DF] to-[#0D9488] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <img
+          src={BDK_HEADER_BG_IMAGE}
+          alt="Gedung Balai Diklat Keagamaan Denpasar"
+          referrerPolicy="no-referrer"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none';
+          }}
+          className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-[center_42%] scale-[1.14]"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#07204D]/86 via-[#0E5699]/60 to-[#0B7C73]/66"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-slate-950/20"
+          aria-hidden="true"
+        />
+        <div className="relative">
+          <h2 className="text-xl font-bold text-white drop-shadow-xs">
             Formulir Pengajuan Cuti Elektronik (Sesuai Aturan BKN)
           </h2>
-          <p className="text-sm text-cyan-100 mt-1">
+          <p className="text-sm text-cyan-100 mt-1 drop-shadow-xs">
             Hak cuti dan lampiran wajib menyesuaikan secara otomatis berdasarkan status pegawai dan masa kerja.
           </p>
         </div>
-        <div className="text-xs text-blue-100 font-medium tabular-nums shrink-0 bg-white/15 border border-white/25 rounded-lg px-3.5 py-2">
+        <div className="relative text-xs text-blue-100 font-medium tabular-nums shrink-0 bg-slate-950/35 backdrop-blur-xs border border-white/25 rounded-lg px-3.5 py-2">
           Masa Kerja: <span className="font-bold text-white">{tenureInfo.label}</span>
           {' · '}
           Sisa Cuti Tahunan:{' '}

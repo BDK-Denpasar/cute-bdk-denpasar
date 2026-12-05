@@ -9,6 +9,7 @@ export function KetentuanPage() {
         title="Ketentuan & Regulasi Cuti Pegawai BDK Denpasar"
         description="Pedoman pelaksanaan cuti aparatur sipil negara di lingkungan Balai Diklat Keagamaan Denpasar mengacu pada peraturan perundang-undangan kepegawaian nasional."
         gradientClass="bg-gradient-to-br from-[#4C0519] via-[#9F1239] to-[#BE185D]"
+        scrimClass="bg-gradient-to-r from-[#3F0515]/84 via-[#881337]/56 to-[#BE185D]/60"
         kickerClass="text-rose-200"
         stripeClass="bg-gradient-to-r from-rose-200 via-pink-300 to-amber-200"
       />

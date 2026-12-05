@@ -19,7 +19,7 @@ import {
   getPegawaiEligibilitySummary,
 } from '../data/bknRules';
 import { Employee, EmployeeStatus, UserRole } from '../types/cute';
-import { PageBanner } from './PageBanner';
+import { BDK_HEADER_BG_IMAGE, PageBanner } from './PageBanner';
 
 interface DataPegawaiPageProps {
   employees: Employee[];
@@ -451,6 +451,7 @@ export function DataPegawaiPage({
             : `Total ${employees.length} pegawai terdaftar · Hak cuti dihitung otomatis sesuai masa kerja & status BKN.`
         }
         gradientClass="bg-gradient-to-br from-[#083344] via-[#0F766E] to-[#0891B2]"
+        scrimClass="bg-gradient-to-r from-[#072642]/84 via-[#0E5F73]/54 to-[#0284C7]/60"
         kickerClass="text-cyan-200"
         stripeClass="bg-gradient-to-r from-cyan-200 via-teal-300 to-emerald-300"
         actions={
@@ -1224,15 +1225,32 @@ export function DataPegawaiPage({
           aria-modal="true"
         >
           <div className="bg-white border border-slate-200 rounded-xl shadow-xl w-full max-w-lg overflow-hidden">
-            <div className="px-6 py-4 bg-gradient-to-r from-[#082447] to-[#0F4C81] text-white flex items-center justify-between">
-              <div>
-                <h2 className="text-base font-bold text-white">{selectedDetailEmp.nama}</h2>
-                <p className="text-xs text-sky-200 mt-0.5">{selectedDetailEmp.jabatan}</p>
+            <div className="relative overflow-hidden px-6 py-5 bg-gradient-to-r from-[#082447] to-[#0F4C81] text-white flex items-center justify-between">
+              <img
+                src={BDK_HEADER_BG_IMAGE}
+                alt="Gedung Balai Diklat Keagamaan Denpasar"
+                referrerPolicy="no-referrer"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                }}
+                className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-[center_42%] scale-[1.14]"
+              />
+              <div
+                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#061C3B]/86 via-[#0E4478]/62 to-[#0284C7]/64"
+                aria-hidden="true"
+              />
+              <div className="relative">
+                <h2 className="text-base font-bold text-white drop-shadow-xs">
+                  {selectedDetailEmp.nama}
+                </h2>
+                <p className="text-xs text-sky-200 mt-0.5 drop-shadow-xs">
+                  {selectedDetailEmp.jabatan}
+                </p>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedDetailEmp(null)}
-                className="p-1.5 text-blue-100 hover:text-white rounded-lg"
+                className="relative p-1.5 text-blue-100 hover:text-white hover:bg-white/15 rounded-lg transition-colors"
                 aria-label="Tutup profil pegawai"
               >
                 <X className="w-5 h-5" />

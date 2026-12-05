@@ -110,6 +110,7 @@ export function LacakDokumenPage({
         title="Lacak Dokumen & Persetujuan Cuti"
         description="Pantau status verifikasi 5 tahap secara real-time atau cetak Surat Cuti yang telah terbit."
         gradientClass="bg-gradient-to-br from-[#2E1065] via-[#5B21B6] to-[#7C3AED]"
+        scrimClass="bg-gradient-to-r from-[#240B52]/84 via-[#5B21B6]/56 to-[#7C3AED]/60"
         kickerClass="text-fuchsia-200"
         stripeClass="bg-gradient-to-r from-violet-300 via-fuchsia-300 to-amber-300"
         actions={
