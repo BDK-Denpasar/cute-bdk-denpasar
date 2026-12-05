@@ -1,6 +1,5 @@
 import { Droplets, FileText, Leaf, Trees } from 'lucide-react';
-
-const HEADER_BG_IMAGE = `${import.meta.env.BASE_URL}assets/aistudio/IMG_20261204_075622_8b0d504f.jpg`;
+import { PageBanner } from './PageBanner';
 
 interface JejakKarbonPageProps {
   issuedDocsCount: number;
@@ -16,30 +15,14 @@ export function JejakKarbonPage({ issuedDocsCount }: JejakKarbonPageProps) {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <div className="relative overflow-hidden bg-gradient-to-r from-[#064E3B] via-[#0D9488] to-[#0284C7] text-white rounded-2xl p-7 sm:p-8 shadow-sm">
-        <img
-          src={HEADER_BG_IMAGE}
-          alt="Gedung Balai Diklat Keagamaan Denpasar"
-          referrerPolicy="no-referrer"
-          className="absolute inset-0 w-full h-full object-cover object-[center_35%] scale-[1.08] opacity-40"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-r from-[#064E3B]/85 via-[#0D9488]/75 to-[#0284C7]/75"
-          aria-hidden="true"
-        />
-        <div className="relative space-y-2">
-          <p className="text-xs font-semibold tracking-wider text-amber-300 uppercase">
-            Inisiatif Paperless Ramah Lingkungan
-          </p>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-white">
-            Jejak Karbon &amp; Penghematan Kertas (Paperless)
-          </h1>
-          <p className="text-sm sm:text-base text-emerald-50 max-w-3xl leading-relaxed">
-            Transformasi layanan cuti elektronik BDK Denpasar menghilangkan pencetakan formulir,
-            lembar disposisi fisik, dan arsip map kertas secara menyeluruh.
-          </p>
-        </div>
-      </div>
+      <PageBanner
+        kicker="Inisiatif Paperless Ramah Lingkungan"
+        title="Jejak Karbon & Penghematan Kertas (Paperless)"
+        description="Transformasi layanan cuti elektronik BDK Denpasar menghilangkan pencetakan formulir, lembar disposisi fisik, dan arsip map kertas secara menyeluruh."
+        gradientClass="bg-gradient-to-br from-[#052E2B] via-[#047857] to-[#059669]"
+        kickerClass="text-lime-200"
+        stripeClass="bg-gradient-to-r from-lime-300 via-emerald-300 to-teal-200"
+      />
 
       {/* Live Environmental Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

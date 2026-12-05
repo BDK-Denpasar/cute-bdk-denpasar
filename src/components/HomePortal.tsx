@@ -17,8 +17,7 @@ import { QRCodeSVG } from 'qrcode.react';
 import { CUTI_BERSAMA_2026, formatTanggalIndonesia } from '../data/bknRules';
 import { ActiveSection, Employee, LeaveRequest, UserRole } from '../types/cute';
 import { LeaveApplicationForm } from './LeaveApplicationForm';
-
-const HERO_BG_IMAGE = `${import.meta.env.BASE_URL}assets/aistudio/IMG_20261204_075622_8b0d504f.jpg`;
+import { BDK_HEADER_BG_IMAGE } from './PageBanner';
 
 interface HomePortalProps {
   employees: Employee[];
@@ -121,18 +120,21 @@ export function HomePortal({
       <section className="relative overflow-hidden bg-gradient-to-br from-[#0B2D6B] via-[#1363DF] to-[#0D9488] text-white pt-12 pb-20 px-4 sm:px-6 lg:px-8">
         {/* Campus Architectural Header Image */}
         <img
-          src={HERO_BG_IMAGE}
+          src={BDK_HEADER_BG_IMAGE}
           alt="Gedung Balai Diklat Keagamaan Denpasar"
           referrerPolicy="no-referrer"
-          className="absolute inset-0 w-full h-full object-cover object-[center_26%] scale-[1.08]"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none';
+          }}
+          className="absolute inset-0 w-full h-full object-cover object-[center_22%] scale-[1.12]"
         />
         {/* Measured Multi-Color Contrast Scrim */}
         <div
-          className="absolute inset-0 bg-gradient-to-br from-[#061E47]/72 via-[#0E4A8A]/52 to-[#0B766E]/60"
+          className="absolute inset-0 bg-gradient-to-br from-[#061A3A]/72 via-[#0A2E5C]/44 to-[#0B5E5B]/58"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/15 to-slate-950/35"
+          className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-950/20 to-slate-950/42"
           aria-hidden="true"
         />
 
@@ -205,7 +207,7 @@ export function HomePortal({
                 </div>
                 <button
                   type="submit"
-                  className="btn-timbul inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-bold text-white bg-gradient-to-b from-blue-600 to-teal-600 hover:from-blue-500 hover:to-teal-500 border border-blue-500 border-b-4 border-b-teal-900 rounded-xl whitespace-nowrap shrink-0"
+                  className="btn-timbul inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-bold text-white bg-gradient-to-b from-rose-600 to-pink-700 hover:from-rose-500 hover:to-pink-600 border border-rose-400 border-b-4 border-b-rose-950 rounded-xl whitespace-nowrap shrink-0"
                 >
                   <SearchCheck className="w-4 h-4" />
                   Periksa Keaslian
@@ -285,7 +287,7 @@ export function HomePortal({
                           <button
                             type="button"
                             onClick={() => onOpenSurat(verifyResult.doc!)}
-                            className="btn-timbul inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-bold text-white bg-gradient-to-b from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 border border-blue-500 border-b-[3px] border-b-blue-950 rounded-lg whitespace-nowrap"
+                            className="btn-timbul inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-bold text-white bg-gradient-to-b from-teal-600 to-emerald-700 hover:from-teal-500 hover:to-emerald-600 border border-teal-400 border-b-[3px] border-b-emerald-950 rounded-lg whitespace-nowrap"
                           >
                             <FileText className="w-4 h-4" />
                             Lihat Surat Cuti
@@ -294,7 +296,7 @@ export function HomePortal({
                           <button
                             type="button"
                             onClick={() => onNavigateToTrack(verifyResult.doc!.nomorDokumen)}
-                            className="btn-timbul inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-bold text-blue-800 bg-white border border-blue-300 border-b-[3px] border-b-blue-400 hover:bg-blue-50 rounded-lg whitespace-nowrap"
+                            className="btn-timbul inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-bold text-violet-900 bg-violet-50 border border-violet-300 border-b-[3px] border-b-violet-500 hover:bg-violet-100 rounded-lg whitespace-nowrap"
                           >
                             Lihat Progres
                           </button>
@@ -302,16 +304,16 @@ export function HomePortal({
                         <button
                           type="button"
                           onClick={() => handleCopyVerifyLink(verifyResult.doc!.nomorDokumen)}
-                          className="btn-timbul inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-800 bg-white border border-slate-300 border-b-[3px] border-b-slate-400 hover:bg-slate-50 rounded-lg whitespace-nowrap"
+                          className="btn-timbul inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-bold text-amber-950 bg-amber-50 border border-amber-300 border-b-[3px] border-b-amber-500 hover:bg-amber-100 rounded-lg whitespace-nowrap"
                         >
                           {copiedDoc ? (
                             <>
-                              <Check className="w-3.5 h-3.5 text-emerald-600" />
+                              <Check className="w-3.5 h-3.5 text-emerald-700" />
                               Tautan Tersalin
                             </>
                           ) : (
                             <>
-                              <Copy className="w-3.5 h-3.5" />
+                              <Copy className="w-3.5 h-3.5 text-amber-700" />
                               Salin Link Verifikasi
                             </>
                           )}
@@ -446,7 +448,7 @@ export function HomePortal({
                   key={item.id}
                   type="button"
                   onClick={() => onOpenSurat(item)}
-                  className={`text-left p-3.5 rounded-xl border transition-colors space-y-1 ${
+                  className={`btn-timbul text-left p-3.5 rounded-xl border border-b-[3px] space-y-1 ${
                     ACTIVE_CARD_THEMES[idx % ACTIVE_CARD_THEMES.length]
                   }`}
                 >

@@ -19,8 +19,7 @@ import {
   getPegawaiEligibilitySummary,
 } from '../data/bknRules';
 import { Employee, EmployeeStatus, UserRole } from '../types/cute';
-
-const HEADER_BG_IMAGE = `${import.meta.env.BASE_URL}assets/aistudio/IMG_20261204_075622_8b0d504f.jpg`;
+import { PageBanner } from './PageBanner';
 
 interface DataPegawaiPageProps {
   employees: Employee[];
@@ -443,33 +442,19 @@ export function DataPegawaiPage({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
       {/* Top Heading & Role Bar */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-[#0B2D6B] via-[#0284C7] to-[#0D9488] text-white rounded-2xl p-6 sm:p-8 shadow-sm">
-        <img
-          src={HEADER_BG_IMAGE}
-          alt="Gedung Balai Diklat Keagamaan Denpasar"
-          referrerPolicy="no-referrer"
-          className="absolute inset-0 w-full h-full object-cover object-[center_35%] scale-[1.08] opacity-40"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-r from-[#0B2D6B]/85 via-[#0284C7]/75 to-[#0D9488]/75"
-          aria-hidden="true"
-        />
-        <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div>
-            <p className="text-xs font-semibold tracking-wider text-amber-300 uppercase">
-              Direktori Kepegawaian BDK Denpasar
-            </p>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
-              Data Pegawai BDK Denpasar
-            </h1>
-            <p className="text-sm text-cyan-100 mt-1">
-              {isPegawai
-                ? 'Mode Pegawai: Menampilkan data profil kepegawaian dan hak cuti pribadi Anda.'
-                : `Total ${employees.length} pegawai terdaftar · Hak cuti dihitung otomatis sesuai masa kerja & status BKN.`}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
+      <PageBanner
+        kicker="Direktori Kepegawaian BDK Denpasar"
+        title="Data Pegawai BDK Denpasar"
+        description={
+          isPegawai
+            ? 'Mode Pegawai: Menampilkan data profil kepegawaian dan hak cuti pribadi Anda.'
+            : `Total ${employees.length} pegawai terdaftar · Hak cuti dihitung otomatis sesuai masa kerja & status BKN.`
+        }
+        gradientClass="bg-gradient-to-br from-[#083344] via-[#0F766E] to-[#0891B2]"
+        kickerClass="text-cyan-200"
+        stripeClass="bg-gradient-to-r from-cyan-200 via-teal-300 to-emerald-300"
+        actions={
+          <>
             {!isPegawai && (
               <>
                 <button
@@ -483,7 +468,7 @@ export function DataPegawaiPage({
                 <button
                   type="button"
                   onClick={handleExportCurrentEmployees}
-                  className="btn-timbul inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-bold text-white bg-cyan-700/80 hover:bg-cyan-600 border border-cyan-300/40 border-b-[3px] border-b-cyan-950 rounded-xl whitespace-nowrap"
+                  className="btn-timbul inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-bold text-white bg-gradient-to-b from-violet-600 to-purple-700 hover:from-violet-500 hover:to-purple-600 border border-violet-400 border-b-[3px] border-b-purple-950 rounded-xl whitespace-nowrap"
                 >
                   <FileSpreadsheet className="w-4 h-4" />
                   Ekspor Data (.xlsx)
@@ -530,9 +515,9 @@ export function DataPegawaiPage({
                   : 'Masuk Admin untuk Import Excel / Tambah Pegawai'}
               </button>
             )}
-          </div>
-        </div>
-      </div>
+          </>
+        }
+      />
 
       {/* Workforce Composition Strip */}
       {!isPegawai && (

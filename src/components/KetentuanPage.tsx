@@ -1,34 +1,17 @@
 import { AlertTriangle, BookOpen, CheckCircle2, FileText } from 'lucide-react';
-
-const HEADER_BG_IMAGE = `${import.meta.env.BASE_URL}assets/aistudio/IMG_20261204_075622_8b0d504f.jpg`;
+import { PageBanner } from './PageBanner';
 
 export function KetentuanPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <div className="relative overflow-hidden bg-gradient-to-r from-[#0B2D6B] via-[#4F46E5] to-[#7C3AED] text-white rounded-2xl p-7 sm:p-8 shadow-sm">
-        <img
-          src={HEADER_BG_IMAGE}
-          alt="Gedung Balai Diklat Keagamaan Denpasar"
-          referrerPolicy="no-referrer"
-          className="absolute inset-0 w-full h-full object-cover object-[center_35%] scale-[1.08] opacity-40"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-r from-[#0B2D6B]/85 via-[#4F46E5]/75 to-[#7C3AED]/75"
-          aria-hidden="true"
-        />
-        <div className="relative space-y-2">
-          <p className="text-xs font-semibold tracking-wider text-amber-300 uppercase">
-            Regulasi Kepegawaian ASN &amp; BKN
-          </p>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-white">
-            Ketentuan &amp; Regulasi Cuti Pegawai BDK Denpasar
-          </h1>
-          <p className="text-sm sm:text-base text-indigo-100 max-w-4xl leading-relaxed">
-            Pedoman pelaksanaan cuti aparatur sipil negara di lingkungan Balai Diklat Keagamaan
-            Denpasar mengacu pada peraturan perundang-undangan kepegawaian nasional.
-          </p>
-        </div>
-      </div>
+      <PageBanner
+        kicker="Regulasi Kepegawaian ASN & BKN"
+        title="Ketentuan & Regulasi Cuti Pegawai BDK Denpasar"
+        description="Pedoman pelaksanaan cuti aparatur sipil negara di lingkungan Balai Diklat Keagamaan Denpasar mengacu pada peraturan perundang-undangan kepegawaian nasional."
+        gradientClass="bg-gradient-to-br from-[#4C0519] via-[#9F1239] to-[#BE185D]"
+        kickerClass="text-rose-200"
+        stripeClass="bg-gradient-to-r from-rose-200 via-pink-300 to-amber-200"
+      />
 
       {/* Critical Operational Rules */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">

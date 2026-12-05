@@ -9,8 +9,7 @@ import {
 } from 'lucide-react';
 import { formatTanggalIndonesia } from '../data/bknRules';
 import { Employee, LeaveRequest, UserRole } from '../types/cute';
-
-const HEADER_BG_IMAGE = `${import.meta.env.BASE_URL}assets/aistudio/IMG_20261204_075622_8b0d504f.jpg`;
+import { PageBanner } from './PageBanner';
 
 interface LacakDokumenPageProps {
   leaveRequests: LeaveRequest[];
@@ -106,43 +105,26 @@ export function LacakDokumenPage({
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-      <div className="relative overflow-hidden bg-gradient-to-r from-[#1E1B4B] via-[#1D4ED8] to-[#0891B2] text-white rounded-2xl p-7 sm:p-8 shadow-sm">
-        <img
-          src={HEADER_BG_IMAGE}
-          alt="Gedung Balai Diklat Keagamaan Denpasar"
-          referrerPolicy="no-referrer"
-          className="absolute inset-0 w-full h-full object-cover object-[center_35%] scale-[1.08] opacity-40"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-r from-[#1E1B4B]/85 via-[#1D4ED8]/75 to-[#0891B2]/75"
-          aria-hidden="true"
-        />
-        <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div>
-            <p className="text-xs font-semibold tracking-wider text-amber-300 uppercase">
-              Pemantauan Berkas Elektronik
-            </p>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
-              Lacak Dokumen &amp; Persetujuan Cuti
-            </h1>
-            <p className="text-sm text-cyan-100 mt-1">
-              Pantau status verifikasi 5 tahap secara real-time atau cetak Surat Cuti yang telah
-              terbit.
-            </p>
-          </div>
-
-          {!isAdmin && !isPimpinan && (
+      <PageBanner
+        kicker="Pemantauan Berkas Elektronik"
+        title="Lacak Dokumen & Persetujuan Cuti"
+        description="Pantau status verifikasi 5 tahap secara real-time atau cetak Surat Cuti yang telah terbit."
+        gradientClass="bg-gradient-to-br from-[#2E1065] via-[#5B21B6] to-[#7C3AED]"
+        kickerClass="text-fuchsia-200"
+        stripeClass="bg-gradient-to-r from-violet-300 via-fuchsia-300 to-amber-300"
+        actions={
+          !isAdmin && !isPimpinan ? (
             <button
               type="button"
               onClick={onOpenAuth}
-              className="btn-timbul inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-slate-950 bg-gradient-to-b from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 border border-amber-200 border-b-[3px] border-b-amber-600 rounded-xl whitespace-nowrap shrink-0"
+              className="btn-timbul inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-slate-950 bg-gradient-to-b from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 border border-amber-200 border-b-[3px] border-b-amber-600 rounded-xl whitespace-nowrap"
             >
               <ShieldAlert className="w-4 h-4 text-slate-900" />
               Masuk sebagai Pimpinan / Admin untuk Menyetujui Cuti
             </button>
-          )}
-        </div>
-      </div>
+          ) : undefined
+        }
+      />
 
       {/* 4-column Pipeline Overview */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -296,7 +278,7 @@ export function LacakDokumenPage({
                       <button
                         type="button"
                         onClick={() => onOpenSurat(doc)}
-                        className="btn-timbul inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-white bg-gradient-to-b from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 border border-blue-500 border-b-[3px] border-b-blue-950 rounded-lg whitespace-nowrap"
+                        className="btn-timbul inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-white bg-gradient-to-b from-teal-600 to-cyan-700 hover:from-teal-500 hover:to-cyan-600 border border-teal-400 border-b-[3px] border-b-cyan-950 rounded-lg whitespace-nowrap"
                       >
                         <FileText className="w-4 h-4" />
                         Lihat Surat &amp; QR Code
@@ -309,7 +291,7 @@ export function LacakDokumenPage({
                           <button
                             type="button"
                             onClick={() => onAdvanceStep(doc.id)}
-                            className="btn-timbul px-3.5 py-2 text-xs font-bold text-blue-800 bg-blue-50 border border-blue-300 border-b-[3px] border-b-blue-400 hover:bg-blue-100 rounded-lg whitespace-nowrap"
+                            className="btn-timbul px-3.5 py-2 text-xs font-bold text-white bg-gradient-to-b from-violet-600 to-purple-700 hover:from-violet-500 hover:to-purple-600 border border-violet-400 border-b-[3px] border-b-purple-950 rounded-lg whitespace-nowrap"
                           >
                             Verifikasi Lanjut
                           </button>
@@ -318,7 +300,7 @@ export function LacakDokumenPage({
                           <button
                             type="button"
                             onClick={() => onApproveAndPublish(doc.id)}
-                            className="btn-timbul px-4 py-2 text-xs font-bold text-white bg-gradient-to-b from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 border border-emerald-400 border-b-[3px] border-b-emerald-800 rounded-lg whitespace-nowrap"
+                            className="btn-timbul px-4 py-2 text-xs font-bold text-white bg-gradient-to-b from-emerald-600 to-green-700 hover:from-emerald-500 hover:to-green-600 border border-emerald-400 border-b-[3px] border-b-green-950 rounded-lg whitespace-nowrap"
                           >
                             Setujui &amp; Terbitkan Surat
                           </button>
@@ -327,7 +309,7 @@ export function LacakDokumenPage({
                           <button
                             type="button"
                             onClick={() => onRejectRequest(doc.id)}
-                            className="btn-timbul px-3.5 py-2 text-xs font-bold text-rose-700 bg-rose-50 border border-rose-300 border-b-[3px] border-b-rose-400 hover:bg-rose-100 rounded-lg whitespace-nowrap"
+                            className="btn-timbul px-3.5 py-2 text-xs font-bold text-rose-800 bg-rose-50 border border-rose-300 border-b-[3px] border-b-rose-500 hover:bg-rose-100 rounded-lg whitespace-nowrap"
                           >
                             Tolak
                           </button>

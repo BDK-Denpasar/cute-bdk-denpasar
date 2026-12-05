@@ -341,7 +341,7 @@ export function LeaveApplicationForm({
           <button
             type="button"
             onClick={() => onNavigateToTrack(submittedDoc.nomorDokumen)}
-            className="btn-timbul px-4 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 border border-emerald-500 border-b-[3px] border-b-emerald-900 rounded-lg whitespace-nowrap shrink-0"
+            className="btn-timbul px-4 py-2 text-xs font-bold text-white bg-gradient-to-b from-violet-600 to-purple-700 hover:from-violet-500 hover:to-purple-600 border border-violet-400 border-b-[3px] border-b-purple-950 rounded-lg whitespace-nowrap shrink-0"
           >
             Lacak Dokumen Ini
           </button>
@@ -737,8 +737,8 @@ export function LeaveApplicationForm({
                 </p>
                 <p className="text-xs text-slate-600 mt-0.5">{attachmentSpec.description}</p>
               </div>
-              <label className="btn-timbul inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-blue-800 bg-white border border-blue-300 border-b-[3px] border-b-blue-400 hover:bg-blue-50 rounded-lg cursor-pointer whitespace-nowrap shrink-0">
-                <FileUp className="w-4 h-4" />
+              <label className="btn-timbul inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-violet-900 bg-violet-50 border border-violet-300 border-b-[3px] border-b-violet-500 hover:bg-violet-100 rounded-lg cursor-pointer whitespace-nowrap shrink-0">
+                <FileUp className="w-4 h-4 text-violet-700" />
                 {uploadedFile ? 'Ganti Berkas' : 'Pilih Berkas (PDF/JPG/PNG)'}
                 <input
                   type="file"
@@ -776,7 +776,7 @@ export function LeaveApplicationForm({
           </p>
           <button
             type="submit"
-            className="btn-timbul inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-bold text-white bg-gradient-to-b from-blue-600 via-indigo-600 to-teal-600 hover:from-blue-500 hover:to-teal-500 border border-blue-500 border-b-4 border-b-indigo-950 rounded-xl whitespace-nowrap shrink-0"
+            className="btn-timbul inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-bold text-white bg-gradient-to-b from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 border border-emerald-400 border-b-4 border-b-emerald-950 rounded-xl whitespace-nowrap shrink-0"
           >
             <Send className="w-4 h-4" />
             Ajukan Cuti

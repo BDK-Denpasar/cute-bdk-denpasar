@@ -47,16 +47,16 @@ export function SuratCutiModal({ doc, onClose }: SuratCutiModalProps) {
             <button
               type="button"
               onClick={handleCopy}
-              className="btn-timbul inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-slate-800 bg-white border border-slate-300 border-b-[3px] border-b-slate-400 hover:bg-slate-50 rounded-lg"
+              className="btn-timbul inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-amber-950 bg-amber-50 border border-amber-300 border-b-[3px] border-b-amber-500 hover:bg-amber-100 rounded-lg"
             >
               {copied ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-emerald-600" />
+                  <Check className="w-3.5 h-3.5 text-emerald-700" />
                   Tautan Tersalin
                 </>
               ) : (
                 <>
-                  <Copy className="w-3.5 h-3.5" />
+                  <Copy className="w-3.5 h-3.5 text-amber-700" />
                   Salin Link Verifikasi
                 </>
               )}
@@ -64,7 +64,7 @@ export function SuratCutiModal({ doc, onClose }: SuratCutiModalProps) {
             <button
               type="button"
               onClick={handlePrint}
-              className="btn-timbul inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-white bg-gradient-to-b from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 border border-blue-500 border-b-[3px] border-b-blue-950 rounded-lg"
+              className="btn-timbul inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-white bg-gradient-to-b from-rose-600 to-pink-700 hover:from-rose-500 hover:to-pink-600 border border-rose-400 border-b-[3px] border-b-rose-950 rounded-lg"
             >
               <Printer className="w-4 h-4" />
               Cetak / Simpan PDF

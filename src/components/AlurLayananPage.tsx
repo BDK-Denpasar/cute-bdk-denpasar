@@ -1,6 +1,5 @@
 import { ArrowRight, CheckSquare, ClipboardList, FileCheck2, QrCode, UserCheck } from 'lucide-react';
-
-const HEADER_BG_IMAGE = `${import.meta.env.BASE_URL}assets/aistudio/IMG_20261204_075622_8b0d504f.jpg`;
+import { PageBanner } from './PageBanner';
 
 interface AlurLayananPageProps {
   onGoToApply: () => void;
@@ -63,31 +62,14 @@ const STEPS = [
 export function AlurLayananPage({ onGoToApply, onGoToTrack }: AlurLayananPageProps) {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
-      <div className="relative overflow-hidden bg-gradient-to-r from-blue-800 via-indigo-700 to-teal-600 text-white rounded-2xl p-7 sm:p-9 shadow-sm">
-        <img
-          src={HEADER_BG_IMAGE}
-          alt="Gedung Balai Diklat Keagamaan Denpasar"
-          referrerPolicy="no-referrer"
-          className="absolute inset-0 w-full h-full object-cover object-[center_35%] scale-[1.08] opacity-40"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-r from-[#0B2D6B]/85 via-indigo-800/75 to-teal-700/75"
-          aria-hidden="true"
-        />
-        <div className="relative space-y-2">
-          <p className="text-xs font-semibold tracking-wider text-amber-300 uppercase">
-            Standar Operasional Layanan
-          </p>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-white">
-            Alur Layanan Cuti Elektronik (5 Langkah)
-          </h1>
-          <p className="text-sm sm:text-base text-sky-50 max-w-3xl leading-relaxed">
-            Seluruh proses pengajuan hingga penerbitan surat izin cuti di Balai Diklat Keagamaan
-            Denpasar berjalan secara digital tanpa kertas (paperless) dan dapat dipantau secara
-            real-time.
-          </p>
-        </div>
-      </div>
+      <PageBanner
+        kicker="Standar Operasional Layanan"
+        title="Alur Layanan Cuti Elektronik (5 Langkah)"
+        description="Seluruh proses pengajuan hingga penerbitan surat izin cuti di Balai Diklat Keagamaan Denpasar berjalan secara digital tanpa kertas (paperless) dan dapat dipantau secara real-time."
+        gradientClass="bg-gradient-to-br from-[#0F2A6B] via-[#1D4ED8] to-[#0284C7]"
+        kickerClass="text-sky-200"
+        stripeClass="bg-gradient-to-r from-sky-300 via-blue-300 to-cyan-200"
+      />
 
       <div className="relative">
         <div
@@ -140,14 +122,14 @@ export function AlurLayananPage({ onGoToApply, onGoToTrack }: AlurLayananPagePro
           <button
             type="button"
             onClick={onGoToTrack}
-            className="btn-timbul px-4 py-2.5 text-xs font-bold text-indigo-800 bg-white border border-indigo-300 border-b-[3px] border-b-indigo-400 hover:bg-indigo-50 rounded-xl"
+            className="btn-timbul px-4 py-2.5 text-xs font-bold text-violet-900 bg-violet-50 border border-violet-300 border-b-[3px] border-b-violet-500 hover:bg-violet-100 rounded-xl"
           >
             Lacak Dokumen
           </button>
           <button
             type="button"
             onClick={onGoToApply}
-            className="btn-timbul inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-white bg-gradient-to-b from-blue-600 to-teal-600 hover:from-blue-500 hover:to-teal-500 border border-blue-500 border-b-[3px] border-b-teal-900 rounded-xl"
+            className="btn-timbul inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-slate-950 bg-gradient-to-b from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 border border-amber-200 border-b-[3px] border-b-amber-600 rounded-xl"
           >
             Isi Form Pengajuan
             <ArrowRight className="w-4 h-4" />

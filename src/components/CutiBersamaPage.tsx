@@ -1,7 +1,6 @@
 import { CalendarCheck2, Info } from 'lucide-react';
 import { CUTI_BERSAMA_2026, LIBUR_NASIONAL_2026 } from '../data/bknRules';
-
-const HEADER_BG_IMAGE = `${import.meta.env.BASE_URL}assets/aistudio/IMG_20261204_075622_8b0d504f.jpg`;
+import { PageBanner } from './PageBanner';
 
 const HOLIDAY_ACCENTS = [
   'border-t-blue-600 text-blue-700',
@@ -15,31 +14,14 @@ const HOLIDAY_ACCENTS = [
 export function CutiBersamaPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <div className="relative overflow-hidden bg-gradient-to-r from-[#1E3A8A] via-[#6D28D9] to-[#E11D48] text-white rounded-2xl p-7 sm:p-8 shadow-sm">
-        <img
-          src={HEADER_BG_IMAGE}
-          alt="Gedung Balai Diklat Keagamaan Denpasar"
-          referrerPolicy="no-referrer"
-          className="absolute inset-0 w-full h-full object-cover object-[center_35%] scale-[1.08] opacity-40"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-r from-[#1E3A8A]/85 via-[#6D28D9]/75 to-[#E11D48]/75"
-          aria-hidden="true"
-        />
-        <div className="relative space-y-2">
-          <p className="text-xs font-semibold tracking-wider text-amber-300 uppercase">
-            Kalender Hari Libur Resmi ASN
-          </p>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-white">
-            Cuti Bersama Tahun 2026 — SKB 3 Menteri
-          </h1>
-          <p className="text-sm sm:text-base text-rose-50 max-w-4xl leading-relaxed">
-            Ditetapkan Pemerintah melalui Surat Keputusan Bersama (SKB) 3 Menteri Nomor 1497 Tahun
-            2025, Nomor 2 Tahun 2025, dan Nomor 5 Tahun 2025 tentang Hari Libur Nasional dan Cuti
-            Bersama Tahun 2026.
-          </p>
-        </div>
-      </div>
+      <PageBanner
+        kicker="Kalender Hari Libur Resmi ASN"
+        title="Cuti Bersama Tahun 2026 — SKB 3 Menteri"
+        description="Ditetapkan Pemerintah melalui Surat Keputusan Bersama (SKB) 3 Menteri Nomor 1497 Tahun 2025, Nomor 2 Tahun 2025, dan Nomor 5 Tahun 2025 tentang Hari Libur Nasional dan Cuti Bersama Tahun 2026."
+        gradientClass="bg-gradient-to-br from-[#881337] via-[#C2410C] to-[#D97706]"
+        kickerClass="text-amber-200"
+        stripeClass="bg-gradient-to-r from-amber-200 via-orange-300 to-rose-300"
+      />
 
       {/* Key Guarantee Banner */}
       <div className="bg-gradient-to-r from-amber-50 via-orange-50/70 to-emerald-50 border border-amber-200 rounded-xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xs">

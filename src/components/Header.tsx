@@ -14,11 +14,11 @@ interface HeaderProps {
 
 const NAV_ITEMS: Array<{ id: ActiveSection; label: string; activeColor: string }> = [
   { id: 'alur', label: 'Alur Layanan', activeColor: 'text-blue-700 border-blue-600' },
-  { id: 'lacak', label: 'Lacak Dokumen', activeColor: 'text-indigo-700 border-indigo-600' },
+  { id: 'lacak', label: 'Lacak Dokumen', activeColor: 'text-violet-700 border-violet-600' },
   { id: 'karbon', label: 'Jejak Karbon', activeColor: 'text-emerald-700 border-emerald-600' },
-  { id: 'cuti-bersama', label: 'Cuti Bersama', activeColor: 'text-amber-700 border-amber-500' },
-  { id: 'pegawai', label: 'Data Pegawai', activeColor: 'text-cyan-700 border-cyan-600' },
-  { id: 'ketentuan', label: 'Ketentuan', activeColor: 'text-violet-700 border-violet-600' },
+  { id: 'cuti-bersama', label: 'Cuti Bersama', activeColor: 'text-orange-700 border-orange-500' },
+  { id: 'pegawai', label: 'Data Pegawai', activeColor: 'text-teal-700 border-teal-600' },
+  { id: 'ketentuan', label: 'Ketentuan', activeColor: 'text-rose-700 border-rose-600' },
 ];
 
 const ROLE_LABELS: Record<UserRole, string> = {
@@ -45,7 +45,7 @@ export function Header({
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-xs no-print">
-      <div className="h-1.5 bg-gradient-to-r from-blue-700 via-teal-500 via-amber-400 to-rose-500" />
+      <div className="h-1.5 bg-[linear-gradient(90deg,#1d4ed8_0%,#14b8a6_35%,#fbbf24_70%,#f43f5e_100%)]" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
         {/* Zone 1: Brand Logo + Single-line Title */}
         <button
